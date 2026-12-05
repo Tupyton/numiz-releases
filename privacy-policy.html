@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NumiZ privacy policy</title>
+<style>
+:root { color-scheme: light dark; --bg: #fbf8f1; --fg: #1c2421; --muted: #5b6662; --accent: #14573f; }
+@media (prefers-color-scheme: dark) { :root { --bg: #121614; --fg: #e8ebe9; --muted: #a4aeaa; --accent: #6fcda6; } }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 17px/1.6 system-ui, sans-serif; }
+main { max-width: 42rem; margin: 0 auto; padding: 2.5rem 16px 4rem; }
+h1 { font-size: 1.8rem; line-height: 1.2; margin: 0 0 .25rem; color: var(--accent); }
+h2 { font-size: 1.15rem; margin: 2rem 0 .5rem; }
+p { margin: 0 0 .75rem; }
+.date { color: var(--muted); font-size: .95rem; }
+</style>
+</head>
+<body>
+<main>
+<h1>NumiZ privacy policy</h1>
+<p class="date">Effective December 3, 2026</p>
+<h2>In short</h2>
+<p>NumiZ is a personal finance app that keeps your data on your phone. It has no accounts or servers of its own, shows no ads, does not measure what you do, and does not sell or share data. It uses the network to sync with your other devices on the same Wi-Fi, if you pair them, to download exchange rates when you say an amount in another currency, for the savings pot with friends if you join a group, for your shared spaces over the internet and, if you turn it on, to keep a copy in your Google Drive. What your shared spaces send over the internet is end-to-end encrypted; the Drive copy is encrypted if you give backups a password.</p>
+<p>Your data only leaves the phone in the six ways explained below: what you say to the microphone if you choose to recognize it with Google, your nickname and monthly savings percentage if you join the savings pot with friends, sync with your devices and your shared spaces, the encrypted copy in your Google Drive if you turn it on, Android backup to your Google account and the files you choose to export.</p>
+<h2>What is stored on your phone</h2>
+<p>What you record: transactions, wallets and cards with their starting balances, limits and dates, categories, frequent expenses, budgets, recurring payments, debts, savings goals and reconciliations.</p>
+<p>What you choose: your name, if you enter it, the logos and photos of your cards, and your settings.</p>
+<p>None of this reaches whoever develops NumiZ.</p>
+<h2>Reading notifications</h2>
+<p>It is optional and stays off until you grant the permission in Android settings. You choose which apps are read, and those from other apps are discarded without being saved.</p>
+<p>From those notifications, NumiZ looks for the amount and merchant to propose a transaction, which is not added until you confirm it. The full text is never saved: only the amount and merchant of the transaction waiting for confirmation, and the shape of the message without amounts or names, to recognize the next one. You can remove the permission whenever you want.</p>
+<h2>Adding by voice</h2>
+<p>It is optional: the microphone is only used when you tap it, and only while it listens. The first time, you choose how your voice is turned into text, and you can change it in Settings:</p>
+<p>With Google: Google&#39;s voice service on your phone recognizes it, the same one the keyboard microphone uses. To understand better, that service may send the audio to Google, which handles it under its own privacy policy (policies.google.com&#47;privacy). NumiZ does not connect to Google or send it anything else: not your transactions or your balances.</p>
+<p>Only on this phone: the Android recognizer that works without Internet recognizes it, and the audio never leaves the phone. It understands worse; on a phone without it, this option cannot be chosen.</p>
+<p>Either way the audio is not saved: NumiZ only receives the text, and only what gets added is kept.</p>
+<h2>Converting currencies</h2>
+<p>If, when adding by voice, you say an amount in a currency that has no wallet (for example, euros when everything is in pesos), NumiZ converts it to the wallet&#39;s currency. To do so, if there is Internet, it downloads the public list of rates for that currency from jsDelivr (cdn.jsdelivr.net) or its backup (currency-api.pages.dev), published by the fawazahmed0&#47;exchange-api project. The request only says which currency: it carries no amounts, transactions or anything of yours, although, like any Internet request, the server sees your connection&#39;s IP address.</p>
+<p>Rates are stored on the phone and requested again every 12 hours, only when a conversion is needed. Offline, the last saved ones are used if they are less than 30 days old; otherwise you are asked for the amount.</p>
+<h2>Savings pot with friends</h2>
+<p>It is optional and does nothing until you create a group or join one with its code. It is a scoreboard: the app never holds or moves money.</p>
+<p>While you are in a group, NumiZ uploads to Firebase, a Google service, your nickname, the group, the month and what percentage of what you received that month you saved. Never amounts, balances, transactions, categories or your name, unless you use it as your nickname. Only the people in that group see it. To do so the app signs in with an anonymous Firebase session, without an email or Google account, and uses Google App Check so only the app can write. Google handles that data under its own policy (policies.google.com&#47;privacy).</p>
+<p>Your row also carries a code made from your NumiZ user and the group, which doesn&#39;t say who you are and is useless in another group: if you restore a backup on another phone, that way you don&#39;t show up twice.</p>
+<p>The percentage is uploaded when you open the app and when it changes. Leaving a group deletes your row. If you delete your data or uninstall without leaving, your row keeps the last percentage uploaded.</p>
+<h2>Syncing your devices</h2>
+<p>It is optional and does nothing until you pair two devices, by scanning with one the code the other shows. The code works once and for 5 minutes.</p>
+<p>Data goes straight from one device to the other over the local network, encrypted with a key only those two have, without going through servers or the Internet. The app only accepts local network addresses: it neither connects to others nor accepts connections from outside. The key is kept in Android secure storage, outside the database.</p>
+<p>What you record travels, with the logos and photos of your cards. Your settings, such as the language, and what was learned from notifications do not. To stop syncing, forget the device in &quot;My devices&quot;; what already arrived stays on both.</p>
+<p>With other people, in a shared space, only what belongs to the spaces you share travels; your personal space never leaves. That same data also goes through a mailbox in Firebase, a Google service, so you can share without being on the same network. It is end-to-end encrypted on the phone before it leaves, with a key only the two devices have: Google keeps it until the other device picks it up, but cannot read it. All that can be seen is the mailbox id (derived from that key, it says nothing about you), the size, when it was left, the anonymous Firebase session that left it and, as with any connection, your IP address. Google and the developer of NumiZ, who runs the Firebase project, can see that; neither can open what is encrypted. Your own other devices still sync only over the local network.</p>
+<p>To invite someone to a space from afar, the message you send through your chat carries the invitation secret: whoever has it can ask to join the space for 7 days, once, so send it only to that person. Their request and your answer stay in Firebase until each phone opens NumiZ, encrypted with a key derived from that secret, which never goes through Firebase, and are deleted once picked up. The key they use afterwards also comes from one-time keys of each phone: whoever sees the chat message later cannot read what they send each other.</p>
+<h2>Google Drive copy</h2>
+<p>It is optional and stays off until you turn it on in Settings &gt; Backup. To turn it on you choose a Google account and give NumiZ access to its hidden folder in your Drive (the &quot;drive.appdata&quot; permission): NumiZ cannot see, open or change any other file in your Drive, and nobody else sees that folder.</p>
+<p>Once a day, when you open the app, it uploads there a copy of all your data, with the logos and photos of your cards and also the spaces you share with other people, if you have any. If you give backups a password, it is encrypted on the phone before it leaves: Google stores it but cannot read it, and if you forget the password nobody can open it, not even whoever develops NumiZ; then all Google sees is the file name (the date and a random part of the device identifier), its size and when it was uploaded. Without a password it goes unencrypted to that hidden folder, which nobody else sees, but Google could read it. The 7 most recent copies from each phone are kept.</p>
+<p>The app talks directly to Google (www.googleapis.com), without servers of its own or anyone else&#39;s. Your Google account is kept in Android secure storage, outside the database, and is not included in backups. When you turn it off, NumiZ stops uploading copies, removes its permission from your Google account and offers to delete the copies in your Drive; you can also delete them from Google Drive, under Settings &gt; Manage apps.</p>
+<h2>Updates</h2>
+<p>When you open NumiZ, the app asks GitHub (github.com, owned by Microsoft) whether there is a new version. Only that question is sent, with none of your data; as with any connection, GitHub sees your IP address. If there is a new version and you tap &quot;Update&quot;, it downloads it from there and Android asks you to confirm the install.</p>
+<h2>When data leaves the phone</h2>
+<p>Savings pot with friends. If you join a group, your nickname and monthly savings percentage go to Firebase, as explained above.</p>
+<p>Sync. If you pair your devices, your data goes encrypted from one to the other over the local network, as explained above. Your shared spaces also go over the internet, encrypted.</p>
+<p>Google Drive copy. If you turn it on, a copy goes to the hidden NumiZ folder in your Drive, encrypted if you have a password, as explained above.</p>
+<p>Android backup. If it is on, Android copies the NumiZ database to your Google account and restores it when you reinstall. Android and Google do this under your account, on their own terms; NumiZ cannot read that copy. The app only asks Android to make it if the phone has a screen lock, which is what encrypts it. You can turn it off in Android settings.</p>
+<p>Files you export. A backup, CSV or Excel file is saved where you choose or goes to the app you choose when sharing. Automatic backup on the phone is optional: it writes once a day to the app&#39;s protected folder or to the folder you choose. If that folder syncs with a cloud, the files reach it too. Backups are only encrypted if you give them a password; CSV and Excel files never are.</p>
+<h2>Permissions</h2>
+<p>Notifications: for the daily reminder, recurring item alerts and what is waiting for confirmation.</p>
+<p>Notification access: only for reading notifications, if you turn it on.</p>
+<p>Microphone: for adding by voice, if you use it. It is requested the first time.</p>
+<p>Camera: to scan the code when pairing another device. It is requested the first time and only used while you scan.</p>
+<p>Network: to sync with your devices on the same Wi-Fi and find them there, to download exchange rates, for the savings pot with friends, for your shared spaces over the internet and, if you turn it on, to upload the encrypted copy to your Google Drive. Apart from that, to sync the app only talks to local network addresses.</p>
+<p>Google account: only if you turn on the Drive copy or restore from it. Android shows the account choice and the permission; NumiZ never receives your Google password.</p>
+<p>Fingerprint: to open the app, if you turn it on. Android checks the fingerprint; NumiZ never receives it.</p>
+<p>Start with the phone: so scheduled alerts keep working after a restart.</p>
+<p>Vibration and motion sensor: to confirm when saving and to move the card on Home. The sensor is only used while you see it, and turns off with reduced effects.</p>
+<p>SIM country: to suggest your currency when you start and to write dates and amounts as in your country. It needs no permission. It is not saved: only the resulting format, on the phone.</p>
+<p>Some libraries the app uses also declare permissions to keep the phone awake, work in the background and see the network status. They make alerts work.</p>
+<p>Photos and files open with Android pickers: the app only receives what you choose.</p>
+<h2>Lock</h2>
+<p>The PIN is stored in derived form, never as is, in Android secure storage and outside the database, like the backup password. The lock covers the app, but does not encrypt what is stored on the phone.</p>
+<h2>Deleting your data</h2>
+<p>In Settings, &quot;Delete all my data&quot; leaves the app as if just installed. Uninstalling also deletes what is on the phone. Files you exported are not touched: you delete those. The copy in your Google account is replaced the next time Android makes one; you can also delete it from your Google account. The copies in your Google Drive are deleted when you turn off the Drive copy, if you choose to delete them, or from Google Drive.</p>
+<h2>Third parties and minors</h2>
+<p>NumiZ contains no ads or third-party analytics or error reporting tools. Google services are only used if you turn them on: Firebase (database, anonymous sign-in and App Check) for the savings pot with friends and shared spaces over the internet, and Drive for the copy. It is not directed at minors.</p>
+<h2>Changes and contact</h2>
+<p>If this policy changes, it is published here with its new date. If a new feature took data off the phone, it will be optional and explained before use.</p>
+<p>For questions about your data or this policy, write to the contact email on the NumiZ listing on Google Play.</p>
+</main>
+</body>
+</html>

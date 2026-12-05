@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Política de privacidad de NumiZ</title>
+<style>
+:root { color-scheme: light dark; --bg: #fbf8f1; --fg: #1c2421; --muted: #5b6662; --accent: #14573f; }
+@media (prefers-color-scheme: dark) { :root { --bg: #121614; --fg: #e8ebe9; --muted: #a4aeaa; --accent: #6fcda6; } }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 17px/1.6 system-ui, sans-serif; }
+main { max-width: 42rem; margin: 0 auto; padding: 2.5rem 16px 4rem; }
+h1 { font-size: 1.8rem; line-height: 1.2; margin: 0 0 .25rem; color: var(--accent); }
+h2 { font-size: 1.15rem; margin: 2rem 0 .5rem; }
+p { margin: 0 0 .75rem; }
+.date { color: var(--muted); font-size: .95rem; }
+</style>
+</head>
+<body>
+<main>
+<h1>Política de privacidad de NumiZ</h1>
+<p class="date">Vigente desde el 3 de diciembre de 2026</p>
+<h2>En resumen</h2>
+<p>NumiZ es una app de finanzas personales que guarda tus datos en tu celular. No tiene cuentas ni servidores propios, no muestra publicidad, no mide lo que haces y no vende ni comparte datos. Usa la red para sincronizar con tus otros dispositivos en la misma red Wi-Fi, si tú los emparejas, para bajar las tasas de cambio cuando dices un monto en otra moneda, para la hucha con amigos si te unes a un grupo, para tus espacios compartidos por Internet y, si la enciendes, para guardar una copia en tu Google Drive. Lo que pasa por Internet de tus espacios compartidos va cifrado de punta a punta; la copia en tu Drive va cifrada si les pones contraseña a los respaldos.</p>
+<p>Tus datos solo salen del celular de las seis formas que se explican abajo: lo que digas al micrófono si eliges reconocerlo con Google, tu apodo y tu porcentaje de ahorro del mes si te unes a la hucha con amigos, la sincronización con tus dispositivos y tus espacios compartidos, la copia en tu Google Drive si la enciendes, la copia de seguridad de Android en tu cuenta de Google y los archivos que tú decidas sacar.</p>
+<h2>Qué se guarda en tu celular</h2>
+<p>Lo que anotas: movimientos, billeteras y tarjetas con sus saldos iniciales, cupos y fechas, categorías, gastos frecuentes, presupuestos, pagos que se repiten, deudas, metas de ahorro y cuadres.</p>
+<p>Lo que eliges: tu nombre, si lo escribes, los logos y fotos de tus tarjetas, y tus ajustes.</p>
+<p>Nada de esto llega a quien desarrolla NumiZ.</p>
+<h2>Lectura de avisos</h2>
+<p>Es opcional y está apagada hasta que le des el permiso en los ajustes de Android. Tú eliges qué apps se leen, y lo de las demás se descarta sin guardarse.</p>
+<p>De los avisos de esas apps, NumiZ busca el monto y el comercio para proponerte un movimiento, que no se anota hasta que lo confirmes. El texto completo nunca se guarda: solo el monto y el comercio del movimiento por confirmar, y la forma del mensaje sin monto ni nombres, para reconocer el siguiente. Puedes quitar el permiso cuando quieras.</p>
+<h2>Anotar hablando</h2>
+<p>Es opcional: el micrófono solo se usa cuando lo tocas, y solo mientras te escucha. La primera vez eliges cómo pasar tu voz a texto, y puedes cambiarlo en Ajustes:</p>
+<p>Con Google: lo reconoce el servicio de voz de Google en tu celular, el mismo del micrófono del teclado. Para entender mejor, ese servicio puede enviar el audio a Google, que lo trata según su propia política de privacidad (policies.google.com&#47;privacy). NumiZ no se conecta a Google ni le manda nada más: ni tus movimientos ni tus saldos.</p>
+<p>Solo en este celular: lo reconoce el reconocedor de Android que funciona sin Internet, y el audio no sale del celular. Entiende peor; en un celular que no lo tiene, no se puede elegir.</p>
+<p>En los dos casos el audio no se guarda: NumiZ solo recibe el texto, y de él solo queda lo que se anota.</p>
+<h2>Convertir monedas</h2>
+<p>Si al anotar hablando dices un monto en una moneda que no tiene billetera (por ejemplo, euros con todo en pesos), NumiZ lo convierte a la moneda de la billetera. Para eso baja, si hay Internet, la lista pública de tasas de esa moneda desde jsDelivr (cdn.jsdelivr.net) o su respaldo (currency-api.pages.dev), que publica el proyecto fawazahmed0&#47;exchange-api. El pedido solo dice qué moneda: no lleva montos, movimientos ni nada tuyo, aunque como todo pedido a Internet, el servidor ve la dirección IP de tu conexión.</p>
+<p>Las tasas se guardan en el celular y se vuelven a pedir cada 12 horas, solo cuando hace falta convertir. Sin conexión se usan las últimas guardadas, si tienen menos de 30 días; si no, se pregunta el monto.</p>
+<h2>Hucha con amigos</h2>
+<p>Es opcional y no hace nada hasta que creas un grupo o te unes a uno con su código. Es un marcador: la app nunca guarda ni mueve dinero.</p>
+<p>Mientras estés en un grupo, NumiZ sube a Firebase, un servicio de Google, tu apodo, el grupo, el mes y qué porcentaje de lo que recibiste ese mes ahorraste. Nunca montos, saldos, movimientos, categorías ni tu nombre, si no lo usas de apodo. Lo ven solo quienes están en ese grupo. Para eso la app entra con una sesión anónima de Firebase, sin correo ni cuenta de Google, y usa App Check de Google para que solo la app pueda escribir. Google trata esos datos según su propia política (policies.google.com&#47;privacy).</p>
+<p>Con tu fila va también un código que sale de tu usuario de NumiZ y del grupo, y que no dice quién eres ni sirve en otro grupo: si restauras un respaldo en otro celular, así no apareces dos veces.</p>
+<p>El porcentaje se sube al abrir la app y cuando cambia. Al salir de un grupo se borra tu fila. Si borras tus datos o desinstalas sin salir, tu fila se queda con el último porcentaje que se subió.</p>
+<h2>Sincronizar tus dispositivos</h2>
+<p>Es opcional y no hace nada hasta que emparejes dos dispositivos, escaneando con uno el código que muestra el otro. El código sirve una sola vez y por 5 minutos.</p>
+<p>Los datos van directo de un dispositivo al otro por la red local, cifrados con una clave que solo tienen esos dos, sin pasar por servidores ni por Internet. La app solo acepta direcciones de la red local: ni se conecta a otras ni recibe conexiones de afuera. La clave se guarda en el almacén seguro de Android, fuera de la base de datos.</p>
+<p>Viaja lo que anotas, con los logos y fotos de tus tarjetas. No viajan tus ajustes, como el idioma, ni lo aprendido de los avisos. Para dejar de sincronizar, olvida el dispositivo en &quot;Mis dispositivos&quot;; lo que ya llegó se queda en los dos.</p>
+<p>Con otras personas, en un espacio compartido, solo viaja lo de los espacios que comparten; tu espacio personal nunca sale. Eso mismo va también por un buzón en Firebase, un servicio de Google, para compartir sin estar en la misma red. Va cifrado de punta a punta en el celular, antes de salir, con una clave que solo tienen los dos dispositivos: Google lo guarda hasta que el otro lo recoge, pero no lo puede leer. Lo único que se ve es el id del buzón (sale de esa clave y no dice nada de ti), el tamaño, cuándo se dejó, la sesión anónima de Firebase que lo dejó y, como en toda conexión, tu dirección IP. Eso lo ven Google y quien desarrolla NumiZ, que administra el proyecto de Firebase; ninguno de los dos puede abrir lo cifrado. Lo de tus otros dispositivos propios sigue yendo solo por la red local.</p>
+<p>Para invitar a alguien a un espacio desde lejos, el mensaje que mandas por tu chat lleva el secreto de la invitación: quien lo tenga puede pedir entrar al espacio durante 7 días, una sola vez, así que mándalo solo a esa persona. Su solicitud y tu respuesta quedan en Firebase hasta que cada celular abre NumiZ, cifradas con una clave que sale de ese secreto, que no pasa por Firebase, y se borran al recogerlas. La clave con que se hablan después sale además de claves de un solo uso de cada celular: quien vea más tarde el mensaje del chat no puede leer lo que se mandan.</p>
+<h2>Copia en Google Drive</h2>
+<p>Es opcional y está apagada hasta que la enciendas en Ajustes &gt; Respaldo. Para encenderla eliges una cuenta de Google y le das permiso a NumiZ sobre su carpeta oculta en tu Drive (el permiso &quot;drive.appdata&quot;): NumiZ no puede ver, abrir ni cambiar ningún otro archivo de tu Drive, y esa carpeta no la ve nadie más.</p>
+<p>Una vez al día, al abrir la app, sube ahí una copia de todos tus datos, con los logos y fotos de tus tarjetas y también los espacios que compartes con otras personas, si los tienes. Si les pones contraseña a los respaldos, va cifrada en el celular antes de salir: Google la guarda, pero no la puede leer, y si olvidas la contraseña nadie la puede abrir, ni quien desarrolla NumiZ; entonces Google solo ve el nombre del archivo (la fecha y una parte al azar del identificador del dispositivo), su tamaño y cuándo se subió. Sin contraseña va sin cifrar a esa carpeta oculta, que no ve nadie más, pero Google sí podría leerla. Se conservan las 7 copias más recientes de cada celular.</p>
+<p>La app habla directo con Google (www.googleapis.com), sin servidores propios ni de nadie más. Tu cuenta de Google se guarda en el almacén seguro de Android, fuera de la base de datos, y no va en los respaldos. Al apagarla, NumiZ deja de subir copias, le quita el permiso en tu cuenta de Google y te ofrece borrar las copias que hay en tu Drive; también las puedes borrar desde Google Drive, en Configuración &gt; Administrar aplicaciones.</p>
+<h2>Actualizaciones</h2>
+<p>Al abrir NumiZ, la app le pregunta a GitHub (github.com, de Microsoft) si hay una versión nueva. Solo se manda esa pregunta, sin ningún dato tuyo; como en toda conexión, GitHub ve tu dirección IP. Si hay una versión nueva y tocas &quot;Actualizar&quot;, la descarga de ahí y Android te pide confirmar la instalación.</p>
+<h2>Cuándo salen datos del celular</h2>
+<p>Hucha con amigos. Si te unes a un grupo, tu apodo y tu porcentaje de ahorro del mes van a Firebase, como se explica arriba.</p>
+<p>Sincronización. Si emparejas tus dispositivos, tus datos van cifrados de uno al otro por la red local, como se explica arriba. Lo de tus espacios compartidos va también por Internet, cifrado.</p>
+<p>Copia en Google Drive. Si la enciendes, una copia va a la carpeta oculta de NumiZ en tu Drive, cifrada si tienes contraseña, como se explica arriba.</p>
+<p>Copia de seguridad de Android. Si la tienes activada en tu celular, Android copia la base de datos de NumiZ a tu cuenta de Google y la devuelve al reinstalar. Eso lo hacen Android y Google bajo tu cuenta, con sus propias condiciones; NumiZ no puede leer esa copia. La app le pide a Android hacerla solo si el celular tiene bloqueo de pantalla, que es lo que la cifra. La puedes apagar en los ajustes de Android.</p>
+<p>Archivos que tú sacas. Un respaldo, un CSV o un Excel se guardan donde elijas o van a la app que elijas al compartir. El respaldo automático en el celular es opcional: escribe una vez al día en la carpeta protegida de la app o en la que elijas. Si esa carpeta se sincroniza con una nube, los archivos también llegan ahí. Los respaldos solo van cifrados si les pones contraseña; el CSV y el Excel nunca lo van.</p>
+<h2>Permisos</h2>
+<p>Notificaciones: para el recordatorio diario, los avisos de lo que se repite y lo que queda por confirmar.</p>
+<p>Acceso a las notificaciones: solo para la lectura de avisos, si la activas.</p>
+<p>Micrófono: para anotar hablando, si lo usas. Se pide la primera vez.</p>
+<p>Cámara: para escanear el código al emparejar otro dispositivo. Se pide la primera vez y solo se usa mientras escaneas.</p>
+<p>Red: para sincronizar con tus dispositivos en la misma red Wi-Fi y encontrarlos en ella, para bajar las tasas de cambio, para la hucha con amigos, para tus espacios compartidos por Internet y, si la enciendes, para subir la copia a tu Google Drive. Fuera de eso, para sincronizar la app solo habla con direcciones de la red local.</p>
+<p>Cuenta de Google: solo si enciendes la copia en Drive o restauras desde ahí. Android muestra la elección de cuenta y el permiso; NumiZ nunca recibe tu contraseña de Google.</p>
+<p>Huella: para abrir la app, si la activas. La huella la revisa Android; NumiZ nunca la recibe.</p>
+<p>Iniciar con el celular: para que los avisos programados sigan funcionando después de reiniciar.</p>
+<p>País de la SIM: para sugerir tu moneda al empezar y escribir fechas y montos como en tu país. No pide permiso. No se guarda: solo el formato que resulta, en el celular.</p>
+<p>Vibración y sensor de movimiento: para confirmar al guardar y para mover la tarjeta de Inicio. El sensor solo se usa mientras la ves, y se apaga con los efectos reducidos.</p>
+<p>Algunas librerías que usa la app también declaran permisos para mantener el celular despierto, trabajar en segundo plano y ver el estado de la red. Sirven para que los avisos funcionen.</p>
+<p>Las fotos y los archivos se abren con los selectores de Android: la app solo recibe lo que elijas.</p>
+<h2>Bloqueo</h2>
+<p>El PIN se guarda derivado, nunca tal cual, en el almacén seguro de Android y fuera de la base de datos, igual que la contraseña de los respaldos. El bloqueo tapa la app, pero no cifra lo guardado en el celular.</p>
+<h2>Borrar tus datos</h2>
+<p>En Ajustes, &quot;Borrar todos mis datos&quot; deja la app como recién instalada. Desinstalarla también borra lo que hay en el celular. Los archivos que hayas sacado no se tocan: esos los borras tú. La copia en tu cuenta de Google se reemplaza cuando Android haga la siguiente; también puedes borrarla desde tu cuenta de Google. Las copias en tu Google Drive se borran al apagar la copia en Drive, si eliges borrarlas, o desde Google Drive.</p>
+<h2>Terceros y menores</h2>
+<p>NumiZ no contiene publicidad ni herramientas de analítica o de reporte de errores de terceros. Los servicios de Google se usan solo si los enciendes: Firebase (base de datos, sesión anónima y App Check) para la hucha con amigos y los espacios compartidos por Internet, y Drive para la copia. No está dirigida a menores de edad.</p>
+<h2>Cambios y contacto</h2>
+<p>Si esta política cambia, se publica aquí con su nueva fecha. Si una función nueva sacara datos del celular, será opcional y se explicará antes de usarla.</p>
+<p>Para preguntas sobre tus datos o esta política, escribe al correo de contacto que aparece en la ficha de NumiZ en Google Play.</p>
+</main>
+</body>
+</html>
