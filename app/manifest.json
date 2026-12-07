@@ -1,12 +1,12 @@
 {
     "name": "NumiZ",
     "short_name": "NumiZ",
+    "lang": "es",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#F3EDE0",
-    "theme_color": "#0E9F6E",
-    "description": "App de finanzas personales local-first",
-    "orientation": "portrait-primary",
+    "theme_color": "#F5F7F4",
+    "description": "Anota tus gastos en 2 segundos. Sin cuentas, sin anuncios y sin vender tus datos.",
     "prefer_related_applications": false,
     "icons": [
         {

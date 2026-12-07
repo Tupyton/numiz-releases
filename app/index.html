@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html>
+<html lang="es">
 <head>
   <!--
     If you are serving your web app in a path other than the root, change the
@@ -18,7 +18,10 @@
 
   <meta charset="UTF-8">
   <meta content="IE=Edge" http-equiv="X-UA-Compatible">
-  <meta name="description" content="App de finanzas personales local-first">
+  <meta name="description" content="Anota tus gastos en 2 segundos. Sin cuentas, sin anuncios y sin vender tus datos.">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#F5F7F4" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0F1513" media="(prefers-color-scheme: dark)">
 
   <!-- iOS meta tags & icons -->
   <meta name="mobile-web-app-capable" content="yes">
@@ -31,6 +34,17 @@
 
   <title>NumiZ</title>
   <link rel="manifest" href="manifest.json">
+  <style>
+    html, body {
+      background-color: #F5F7F4;
+      margin: 0;
+    }
+    @media (prefers-color-scheme: dark) {
+      html, body {
+        background-color: #0F1513;
+      }
+    }
+  </style>
 </head>
 <body>
   <!--
