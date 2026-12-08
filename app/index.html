@@ -44,7 +44,66 @@
         background-color: #0F1513;
       }
     }
+    /* Mientras baja la app (varios MB la primera vez), el logo en vez de una
+       pantalla vacía. Se quita con el primer cuadro de Flutter. */
+    #splash {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    #splash img {
+      width: 96px;
+      height: 96px;
+      border-radius: 22px;
+      animation: splash-pulse 1.6s ease-in-out infinite;
+    }
+    @keyframes splash-pulse {
+      50% { opacity: 0.55; transform: scale(0.96); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      #splash img { animation: none; }
+    }
   </style>
+  <script>
+    // Adelanta la descarga de lo que Flutter pide más tarde: los dos wasm
+    // empiezan a bajar con la página y no medio segundo después, y las
+    // fuentes en paralelo y no cuando termina el wasm de la app. Solo en los
+    // navegadores que usan la versión wasm (con WasmGC), y con la variante de
+    // skwasm que elige `flutter_bootstrap.js`. Si algo cambia de nombre, la
+    // precarga solo se desperdicia: Flutter lo vuelve a pedir.
+    (function () {
+      var gc = false;
+      try {
+        gc = WebAssembly.validate(new Uint8Array([0, 97, 115, 109, 1, 0, 0, 0, 1, 5, 1, 95, 1, 120, 0]));
+      } catch (e) {}
+      var chromium = typeof ImageDecoder !== 'undefined' &&
+        typeof Intl.v8BreakIterator !== 'undefined' &&
+        typeof Intl.Segmenter !== 'undefined';
+      var files = [
+        'assets/fonts/MaterialIcons-Regular.otf',
+        'assets/assets/fonts/Manrope-Regular.ttf',
+        'assets/assets/fonts/Manrope-Medium.ttf',
+        'assets/assets/fonts/Manrope-SemiBold.ttf',
+        'assets/assets/fonts/Manrope-Bold.ttf',
+        'assets/assets/fonts/NumizSymbols-1.ttf',
+        'assets/assets/fonts/NumizSymbols-2.ttf',
+        'assets/fonts/fallback/Roboto-Regular.ttf'
+      ];
+      if (gc) {
+        files.unshift('main.dart.wasm', 'canvaskit/' + (chromium ? 'skwasm' : 'skwasm_heavy') + '.wasm');
+      }
+      files.forEach(function (href) {
+        var link = document.createElement('link');
+        link.rel = 'preload';
+        link.as = 'fetch';
+        link.crossOrigin = 'anonymous';
+        link.href = href;
+        document.head.appendChild(link);
+      });
+    })();
+  </script>
 </head>
 <body>
   <!--
@@ -55,6 +114,13 @@
     For more details:
     * https://docs.flutter.dev/platform-integration/web/initialization
   -->
+  <div id="splash" aria-hidden="true"><img src="icons/Icon-192.png" alt=""></div>
+  <script>
+    window.addEventListener('flutter-first-frame', function () {
+      var splash = document.getElementById('splash');
+      if (splash) splash.remove();
+    }, { once: true });
+  </script>
   <script src="numiz_folder.js"></script>
   <script src="flutter_bootstrap.js" async></script>
 </body>
