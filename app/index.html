@@ -17,6 +17,11 @@
   <base href="/numiz-releases/app/">
 
   <meta charset="UTF-8">
+  <!-- Lo que no rompe Flutter, Firebase ni el acceso con Google: sin
+       plugins y sin cambiar la base de las direcciones. GitHub Pages no deja
+       mandar cabeceras, así que no se puede pedir `frame-ancestors`: lo hace
+       el script de abajo. -->
+  <meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'self'">
   <meta content="IE=Edge" http-equiv="X-UA-Compatible">
   <meta name="description" content="Anota tus gastos en 2 segundos. Sin cuentas, sin anuncios y sin vender tus datos.">
   <meta name="color-scheme" content="light dark">
@@ -66,6 +71,14 @@
       #splash img { animation: none; }
     }
   </style>
+  <script>
+    // NumiZ no se abre dentro de otra página: así nadie la pone invisible
+    // encima de un botón suyo para que se toque sin querer.
+    if (window.top !== window.self) {
+      document.documentElement.style.display = 'none';
+      window.top.location = window.self.location.href;
+    }
+  </script>
   <script>
     // Adelanta la descarga de lo que Flutter pide más tarde: los dos wasm
     // empiezan a bajar con la página y no medio segundo después, y las
