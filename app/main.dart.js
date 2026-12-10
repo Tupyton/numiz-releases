@@ -112359,8 +112359,8 @@ aMl(a,b,c){var s,r,q=v.G
 if(!J.p(q.Notification.permission,"granted"))return
 try{s=new q.Notification(a,{body:b,tag:c,icon:"icons/Icon-192.png"})
 s.onclick=A.uw(new A.bzm(s))}catch(r){}},
-alj(a,b,c){var s=b.fE(new A.a1(Date.now(),0,!1))
-if(s.a<0)return
+alj(a,b,c){var s=b.fE(new A.a1(Date.now(),0,!1)),r=s.a
+if(r<0||r>2147483647e3)return
 a.push(A.dg(s,c))},
 aI9(a){var s=$.d().gFs()
 return this.aMl(s,a==null?$.d().gA6():$.d().Mg(a.a),"daily_reminder")},
